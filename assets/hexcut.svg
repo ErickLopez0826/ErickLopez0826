@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="190" viewBox="0 0 840 190" role="img" aria-label="Hexcut: editor de video gratuito para Windows, manejable por una persona o una IA">
+<title>Hexcut: editor de video gratuito para Windows, manejable por una persona o una IA</title>
+<defs>
+<pattern id="puntos" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ffffff" opacity=".07"/></pattern>
+<linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".085"/><stop offset="1" stop-color="#ffffff" stop-opacity=".022"/></linearGradient>
+<linearGradient id="borde" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".28"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".06"/><stop offset="1" stop-color="#35e0b4" stop-opacity=".35"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#35e0b4" stop-opacity=".22"/><stop offset="1" stop-color="#35e0b4" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo2"><stop offset="0" stop-color="#b27bff" stop-opacity=".18"/><stop offset="1" stop-color="#b27bff" stop-opacity="0"/></radialGradient>
+</defs>
+<style>
+.clip { animation: entra .6s ease-out both; }
+@keyframes entra { from { opacity: .3; transform: translateX(-14px) } to { opacity: 1 } }
+.cabezal { animation: barre 7s linear infinite; }
+@keyframes barre { to { transform: translateX(354px) } }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>
+<path d="M18.5,0.5 H821.5 L839.5,18.5 V171.5 L821.5,189.5 H18.5 L0.5,171.5 V18.5 Z" fill="#0e1014" stroke="#2a303b"/><path d="M18.5,0.5 H821.5 L839.5,18.5 V171.5 L821.5,189.5 H18.5 L0.5,171.5 V18.5 Z" fill="url(#puntos)"/><circle cx="90" cy="60" r="180" fill="url(#halo)"/><text x="32" y="42" font-family="'Space Mono','JetBrains Mono',Consolas,monospace" font-size="12" fill="#35e0b4" letter-spacing="1.6" >PROYECTO PRINCIPAL · CÓDIGO ABIERTO · MIT</text><polygon points="32.0,82.0 42.0,64.7 62.0,64.7 72.0,82.0 62.0,99.3 42.0,99.3" fill="#35e0b4"/><text x="84" y="94" font-family="'Space Grotesk','Segoe UI',system-ui,sans-serif" font-size="34" fill="#e8ebf0" font-weight="700">Hexcut</text><text x="32" y="132" font-family="'Space Grotesk','Segoe UI',system-ui,sans-serif" font-size="16" fill="#e8ebf0" >Editor de video gratuito para Windows</text><text x="32" y="154" font-family="'Space Grotesk','Segoe UI',system-ui,sans-serif" font-size="16" fill="#9098a8" >que puedes manejar tú o una IA</text><path d="M432,30 H796 L808,42 V148 L796,160 H432 L420,148 V42 Z" fill="url(#vidrio)" stroke="url(#borde)" stroke-width="1"/><rect class="clip" x="436" y="48" width="120" height="18" rx="3" fill="#ffb445" fill-opacity=".28" stroke="#ffb445" style="animation-delay:0.0s"/><rect class="clip" x="560" y="48" width="96" height="18" rx="3" fill="#ffb445" fill-opacity=".28" stroke="#ffb445" style="animation-delay:0.1s"/><rect class="clip" x="484" y="73" width="250" height="18" rx="3" fill="#3d7dff" fill-opacity=".28" stroke="#3d7dff" style="animation-delay:0.18s"/><rect class="clip" x="436" y="98" width="190" height="18" rx="3" fill="#3d7dff" fill-opacity=".28" stroke="#3d7dff" style="animation-delay:0.36s"/><rect class="clip" x="630" y="98" width="160" height="18" rx="3" fill="#2fc6e0" fill-opacity=".28" stroke="#2fc6e0" style="animation-delay:0.45999999999999996s"/><rect class="clip" x="456" y="123" width="320" height="18" rx="3" fill="#b27bff" fill-opacity=".28" stroke="#b27bff" style="animation-delay:0.54s"/><g class="cabezal"><rect x="436" y="40" width="2" height="108" fill="#35e0b4"/><polygon points="431.0,40.0 434.0,34.8 440.0,34.8 443.0,40.0 440.0,45.2 434.0,45.2" fill="#35e0b4"/></g>
+</svg>
