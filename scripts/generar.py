@@ -110,8 +110,6 @@ def svg(nombre, w, h, cuerpo, css="", titulo="", defs=""):
 
 # Cada color de marca pasa a hueso, gris o fondo (huecos)
 TONOS = {
-    "java": {"#0074BD": HUESO, "#EA2D2E": HUESO},
-    "kotlin": {"url(#kotlin-a)": HUESO},
     "typescript": {"#fff": "none", "#007acc": HUESO},
     "javascript": {"#F0DB4F": HUESO, "#323330": FONDO},
     "python": {"url(#python-python-original-a)": HUESO, "url(#python-python-original-b)": GRIS},
@@ -323,8 +321,21 @@ def areas():
 ##########.#####.
 ##########.#####.
 """)
-    lista = [(c, f + k) for k in (0, 4, 8) for c, f in
-             [(0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2)] + [(c, 1) for c in range(5, 16 - k // 2)]]
+    movil = dibujo("""
+#########
+#.......#
+#.......#
+#.......#
+#.......#
+#.......#
+#.......#
+#.......#
+#.......#
+#...#...#
+#########
+""")
+    mensajes = [[(c, f) for c in range(2, 6) for f in (2,)], [(c, f) for c in range(4, 7) for f in (4,)],
+                [(c, f) for c in range(2, 7) for f in (6, 7)]]
     tres = dibujo("""
 ..######..
 .##....##.
@@ -351,15 +362,15 @@ def areas():
             return (pixeles(clips, x, y + p, p, "#8d8b85") + '<g class="cabezal">'
                     + pixeles([(0, f) for f in range(11)], x, y - p / 2, p) + "</g>")
         if i == 4:
-            return pixeles(lista, x, y, p, "#8d8b85") + "".join(
-                pixeles([(c, f + 4 * k) for c in range(3) for f in range(3)], x, y, p, HUESO,
-                        f'class="celda" style="animation-delay:{k * .7}s"') for k in range(3))
+            return pixeles(movil, x + 4 * p, y, p, "#8d8b85") + "".join(
+                pixeles(m, x + 4 * p, y, p, HUESO, f'class="celda" style="animation-delay:{k * .7}s"')
+                for k, m in enumerate(mensajes))
         return (pixeles(ruido, x, y, p, "#8d8b85", 'class="ruido"')
                 + pixeles(tres, x + 2 * p, y + p, p, HUESO, 'class="cifra"'))
 
-    nombres = ["ERP y administración", "Logística de vehículos", "Puntos de venta",
-               "Editores de video", "Sistemas de gestión", "IA y machine learning"]
-    donde = ["Outsystem, en curso", "", "Outsystem, en curso", "Hexcut", "Outriders", "Hexcut"]
+    nombres = ["ERP y gestión", "Logística de vehículos", "Puntos de venta",
+               "Editores de video", "Aplicaciones móviles", "IA y machine learning"]
+    donde = ["Outriders y Outsystem", "Outriders", "Outsystem, en curso", "Hexcut", "Proyectos personales", "Hexcut"]
     cuerpo = panel(w, h) + titulo_seccion("QUÉ CONSTRUYO")
     for i, nombre in enumerate(nombres):
         x, y = 36 + (i % 3) * 264, 78 + (i // 3) * 150
@@ -380,10 +391,10 @@ def areas():
 def tecnologias():
     w, h = 840, 350
     grupos = [
-        ("Lenguajes", [("csharp", "C#"), ("java", "Java"), ("kotlin", "Kotlin"), ("typescript", "TypeScript"), ("javascript", "JavaScript"),
-                       ("python", "Python"), ("rust", "Rust"), ("cplusplus", "C++")]),
-        ("Datos, escritorio y despliegue", [("postgresql", "PostgreSQL"), ("mysql", "MySQL"), ("supabase", "Supabase"),
-                                            ("electron", "Electron"), ("vercel", "Vercel")]),
+        ("Lenguajes", [("csharp", "C#"), ("typescript", "TypeScript"), ("javascript", "JavaScript"),
+                       ("python", "Python"), ("rust", "Rust"), ("cplusplus", "C++"), ("dart", "Dart")]),
+        ("Datos, aplicaciones y despliegue", [("postgresql", "PostgreSQL"), ("mysql", "MySQL"), ("supabase", "Supabase"),
+                                            ("electron", "Electron"), ("flutter", "Flutter"), ("vercel", "Vercel")]),
     ]
     cuerpo = panel(w, h) + titulo_seccion("CON QUÉ TRABAJO")
     for g, (grupo, items) in enumerate(grupos):
