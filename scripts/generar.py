@@ -174,29 +174,19 @@ def cabecera():
         + '<g clip-path="url(#salida)"><g class="sale">' + pixeles(dibujo(TICKET), 560, 80, p) + "</g></g></g>"
         + '<g class="e e3">' + pixeles(dibujo(PISTAS), 490, 100, p, "#8d8b85")
         + '<g class="aguja">' + pixeles([(0, f) for f in range(12)] + [(-1, 0), (1, 0)], 500, 80, p) + "</g></g>")
-    camino = [(c, f) for f in (21, 27) for c in range(-1, 92) if (c + f) % 6 < 4]
-    suelo = '<g class="suelo">' + pixeles(camino, 0, 0, p, "#77756f") + "</g>"
     vidrio = corte(32, 212, 776, 66, 12)
     cuerpo = (
         panel(w, h) + f'<path d="{corte(.5, .5, w - 1, h - 1, 18)}" fill="url(#px)"/>'
         + pixeles(letras("ERICK"), 40, 40, p) + pixeles(letras("LOPEZ"), 40, 130, p)
         + escenas
-        + f'<g clip-path="url(#marco)">{suelo}</g>'
-        # Vidrio real: lo que pasa detrás se ve desenfocado
-        + f'<path d="{vidrio}" fill="{FONDO}"/>'
-        + f'<g clip-path="url(#placa)"><g filter="url(#esmeril)">{suelo}</g></g>'
-        + f'<path d="{vidrio}" fill="#1c1c1e" fill-opacity=".38" stroke="#ffffff" stroke-opacity=".22"/>'
+        + f'<path d="{vidrio}" fill="#161618" fill-opacity=".86" stroke="#ffffff" stroke-opacity=".22"/>'
         + texto(52, 240, "Hago software a la medida para negocios y estudio Ingeniería en Software en la UTM.", 17)
         + texto(52, 263, "También construyo Hexcut, un editor de video que puede manejar una IA. Trabajo como freelance en México.", 14, "#c4c2bb"))
     defs = (patron("px", p)
-            + f'<clipPath id="marco"><path d="{corte(1, 1, w - 2, h - 2, 18)}"/></clipPath>'
-            + f'<clipPath id="placa"><path d="{vidrio}"/></clipPath>'
-            + '<clipPath id="salida"><rect x="540" y="80" width="200" height="120"/></clipPath>'
-            + '<filter id="esmeril" x="0" y="0" width="840" height="300" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="3.2"/></filter>')
+            + '<clipPath id="salida"><rect x="540" y="80" width="200" height="120"/></clipPath>')
     css = """
 .e{animation:turno 15s steps(1) infinite}.e2,.e3{opacity:0}.e2{animation-delay:-10s}.e3{animation-delay:-5s}
 @keyframes turno{0%{opacity:1}33.33%,100%{opacity:0}}
-.suelo{animation:rueda .9s steps(6) infinite}@keyframes rueda{to{transform:translateX(-60px)}}
 .bache{animation:bache 1.2s steps(1) infinite}@keyframes bache{0%,100%{transform:none}50%{transform:translateY(-10px)}62%{transform:none}}
 .sale{animation:sale 5s steps(11) infinite}@keyframes sale{0%{transform:translateY(-110px)}55%,100%{transform:none}}
 .aguja{animation:aguja 5s steps(27) infinite}@keyframes aguja{to{transform:translateX(270px)}}
@@ -227,44 +217,41 @@ def hexcut():
 
 # ------------------------------------------------------------------ clientes
 def clientes():
-    """Calendario: un hexágono por mes, con la inicial del mes."""
-    w, h, x0, paso = 840, 296, 46, 28.75
-    meses = "EFMAMJJASOND"
+    """El cliente es el protagonista; debajo, un hexágono por mes de trabajo."""
+    w, h, x0, paso, r = 840, 386, 46, 28.75, 12.4
+    k = r * .866
     cx = lambda i: x0 + i * paso            # 0 = agosto de 2025
-    inicial = lambda i: meses[(7 + i) % 12]
-    cuerpo = panel(w, h) + titulo_seccion("PROYECTOS PARA CLIENTES")
-    for anio, a, b in (("2025", 0, 4), ("2026", 5, 16), ("2027", 17, 26)):
-        izq, der = cx(a) - 12, cx(b) + 12
-        cuerpo += (f'<path d="M{izq:.1f},98V92H{der:.1f}V98" fill="none" stroke="#55534e"/>'
-                   + texto(f"{izq:.1f}", 84, anio, 13, GRIS))
+    cuerpo = panel(w, h) + pixeles(letras("PROYECTOS PARA CLIENTES"), 32, 34, 2.4, GRIS)
     proyectos = [
-        ("Outriders", "para APYCAR", "Agosto 2025 a diciembre 2026, 17 meses", 0, 17, False),
-        ("Outsystem", "para Pollo Rebelde (antes Chen Pollo): ERP y punto de venta",
-         "En curso, entrega prevista en octubre 2027", 14, 27, True),
+        ("APYCAR", "Outriders", "Los detalles son confidenciales", "Agosto 2025 a diciembre 2026", "17 meses", 0, 17, False),
+        ("POLLO REBELDE", "Outsystem", "ERP a la medida y punto de venta para sus sucursales (antes Chen Pollo)",
+         "Octubre 2026 a octubre 2027", "En curso, entrega prevista en 2027", 14, 27, True),
     ]
-    for n, (nombre, cliente, estado, a, b, en_curso) in enumerate(proyectos):
-        y = 126 + n * 92
+    for n, (cliente, proyecto, detalle, fechas, estado, a, b, en_curso) in enumerate(proyectos):
+        y0 = 84 + n * 154
+        cuerpo += (pixeles(letras(cliente), 32, y0 - 6, 6.4)
+                   + texto(806, y0 + 14, fechas, 15, HUESO, 'text-anchor="end"')
+                   + texto(806, y0 + 34, estado, 13, GRIS, 'text-anchor="end"')
+                   + f'<text x="34" y="{y0 + 60}" font-family="{SANS}" font-size="15" fill="#c4c2bb">'
+                     f'<tspan fill="{HUESO}" font-weight="600">{proyecto}.</tspan> {escape(detalle)}</text>')
+        y = y0 + 86
         for i in range(27):
-            dentro = a <= i < b
-            r, k = 12.4, 12.4 * .866
             pts = " ".join(f"{cx(i) + u:.1f},{y + v:.1f}" for u, v in
                            ((-r, 0), (-r / 2, -k), (r / 2, -k), (r, 0), (r / 2, k), (-r / 2, k)))
-            if not dentro:
+            if not a <= i < b:
                 cuerpo += f'<polygon points="{pts}" fill="{APAGADO}"/>'
                 continue
-            retraso = f'style="animation-delay:{(i - a) * .12:.2f}s"'
             estilo = (f'fill="{HUESO}" fill-opacity=".14" stroke="{HUESO}" stroke-width="1.4"' if en_curso
                       else f'fill="{HUESO}"')
-            cuerpo += (f'<g class="mes" {retraso}><polygon points="{pts}" {estilo}/>'
-                       + texto(f"{cx(i):.1f}", y + 4.5, inicial(i), 12, HUESO if en_curso else FONDO,
-                               'text-anchor="middle" font-weight="600"') + "</g>")
-        cuerpo += (f'<text x="34" y="{y + 38}" font-family="{SANS}" font-size="15" fill="{GRIS}">'
-                   f'<tspan fill="{HUESO}" font-size="17" font-weight="600">{nombre}</tspan> {escape(cliente)}</text>'
-                   + texto(806, y + 38, estado, 13, "#c4c2bb", 'text-anchor="end"'))
+            cuerpo += f'<polygon class="mes" style="animation-delay:{(i - a) * .12:.2f}s" points="{pts}" {estilo}/>'
+        for anio, i, j in (("2025", 0, 4), ("2026", 5, 16), ("2027", 17, 26)):
+            izq, der = cx(i) - 12, cx(j) + 12
+            cuerpo += (f'<path d="M{izq:.1f},{y + 17}V{y + 22}H{der:.1f}V{y + 17}" fill="none" stroke="#55534e"/>'
+                       + texto(f"{(izq + der) / 2:.1f}", y + 38, anio, 13, GRIS, 'text-anchor="middle"'))
     css = ".mes{animation:mes 7s ease-out infinite}@keyframes mes{0%{opacity:.25}6%,100%{opacity:1}}"
     svg("clientes.svg", w, h, cuerpo, css,
-        "Calendario de proyectos para clientes. Outriders para APYCAR: agosto 2025 a diciembre 2026. "
-        "Outsystem para Pollo Rebelde: en curso desde octubre 2026, entrega prevista en octubre 2027.")
+        "Proyectos para clientes. APYCAR: Outriders, agosto 2025 a diciembre 2026. "
+        "Pollo Rebelde: Outsystem, ERP y punto de venta, en curso desde octubre 2026, entrega prevista en octubre 2027.")
 
 
 # ------------------------------------------------------------------ áreas

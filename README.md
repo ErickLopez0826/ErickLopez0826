@@ -4,15 +4,13 @@
 
 <a href="https://github.com/ErickLopez0826/Hexcut"><img src="assets/hexcut.svg" width="100%" alt="Hexcut: editor de video gratuito para Windows, manejable por una persona o una IA"></a>
 
-<a href="https://github.com/ErickLopez0826/Hexcut"><img src="assets/hexcut-editor.png" width="100%" alt="Captura del editor Hexcut"></a>
-
 <p>
 <a href="https://github.com/ErickLopez0826/Hexcut/releases/latest/download/Hexcut-Setup.exe"><b>Descargar para Windows</b></a>
 &nbsp;·&nbsp;
 <a href="https://github.com/ErickLopez0826/Hexcut">Ver el código</a>
 </p>
 
-<img src="assets/clientes.svg" width="100%" alt="Proyectos para clientes: Outriders para APYCAR (agosto 2025 a diciembre 2026) y Outsystem, ERP y punto de venta para Pollo Rebelde (octubre 2026 a octubre 2027, previsto)">
+<img src="assets/clientes.svg" width="100%" alt="Proyectos para clientes: APYCAR (Outriders, agosto 2025 a diciembre 2026) y Pollo Rebelde (Outsystem, ERP y punto de venta, octubre 2026 a octubre 2027, previsto)">
 
 <img src="assets/areas.svg" width="100%" alt="Qué he construido: ERP y administración, logística de vehículos, puntos de venta, editores de video, sistemas de gestión, IA y machine learning">
 
