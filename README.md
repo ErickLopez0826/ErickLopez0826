@@ -14,9 +14,9 @@
 
 <img src="assets/clientes.svg" width="100%" alt="Proyectos para clientes: Outriders para APYCAR (agosto 2025 a diciembre 2026) y Outsystem, ERP y punto de venta para Pollo Rebelde (octubre 2026 a octubre 2027, previsto)">
 
-<img src="assets/experiencia.svg" width="100%" alt="Experiencia: ERP a la medida, logística de vehículos, puntos de venta, editores de video, sistemas de gestión, IA y machine learning">
+<img src="assets/areas.svg" width="100%" alt="Qué he construido: ERP y administración, logística de vehículos, puntos de venta, editores de video, sistemas de gestión, IA y machine learning">
 
-<img src="assets/tecnologias.svg" width="100%" alt="Tecnologías: Java, Kotlin, TypeScript, JavaScript, Python, Rust, C++ y Electron">
+<img src="assets/tecnologias.svg" width="100%" alt="Tecnologías: Java, Kotlin, TypeScript, JavaScript, Python, Rust, C++, PostgreSQL, MySQL Workbench, Supabase, Electron y Vercel">
 
 <p>
 <a href="https://www.facebook.com/share/1Hxp5rS53U/"><img src="assets/facebook.svg" width="190" alt="Facebook"></a>
@@ -31,10 +31,10 @@
 
 ### Erick Lopez
 
-Estudiante de Ingeniería en Software en la UTM y desarrollador freelance para empresas que necesitan aplicaciones. Me gusta experimentar con IA.
+Estudiante de Ingeniería en Software en la UTM y desarrollador freelance para empresas que necesitan aplicaciones. También construyo Hexcut, un editor de video que puede manejar una IA.
 
 - **Experiencia:** aplicaciones administrativas y ERP a la medida, logística de vehículos, puntos de venta, editores de video, sistemas de gestión, IA y machine learning.
-- **Tecnologías:** Java, Kotlin, TypeScript, JavaScript, Python, Rust, C++ y Electron.
+- **Tecnologías:** Java, Kotlin, TypeScript, JavaScript, Python, Rust, C++, Electron, PostgreSQL, MySQL Workbench, Supabase y Vercel.
 - **Proyectos para clientes (freelance):**
   - **Outriders**, para APYCAR. Agosto 2025 – diciembre 2026. Detalles privados.
   - **Outsystem**, para Pollo Rebelde (antes Chen Pollo): ERP a la medida y punto de venta para sus sucursales. Octubre 2026 – octubre 2027 (previsto).
@@ -46,6 +46,6 @@ Estudiante de Ingeniería en Software en la UTM y desarrollador freelance para e
 <details>
 <summary><b>In English</b></summary>
 
-Software engineering student and freelance developer from Mexico. I build business apps and experiment with AI. My open source project is [Hexcut](https://github.com/ErickLopez0826/Hexcut), a free video editor for Windows that you or an AI agent can use.
+Software engineering student and freelance developer from Mexico. I build custom software for businesses. My open source project is [Hexcut](https://github.com/ErickLopez0826/Hexcut), a free video editor for Windows that you or an AI agent can use.
 
 </details>
